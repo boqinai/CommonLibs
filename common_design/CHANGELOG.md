@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1
+
+- Generate and verify Web CSS from the Dart palette.
+- Add a cold-cache Git dependency check for pure Dart consumers.
+
 ## 0.2.0
 
 - Add compile-time scalar color constants for `const` consumers.

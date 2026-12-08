@@ -50,6 +50,24 @@ jobs:
       - run: dart format --output=none --set-exit-if-changed lib test
       - run: flutter analyze --fatal-infos
       - run: flutter test
+      - name: Resolve common_design from Git with an empty Pub cache
+        if: matrix.package == 'common_design'
+        run: |
+          set -eu
+          consumer="$(mktemp -d)"
+          cat > "$consumer/pubspec.yaml" <<EOF
+          name: common_design_consumer
+          environment:
+            sdk: '>=3.14.0 <4.0.0'
+          dependencies:
+            common_design:
+              git:
+                url: "file://$GITHUB_WORKSPACE"
+                ref: "$GITHUB_SHA"
+                path: common_design
+          EOF
+          cd "$consumer"
+          PUB_CACHE="$consumer/pub-cache" GIT_LFS_SKIP_SMUDGE=1 flutter pub get
 
   android:
     runs-on: ubuntu-latest
@@ -127,6 +145,8 @@ jobs:
       - uses: astral-sh/ruff-action@v3
       - name: Verify fusion Flutter and CocoaPods version alignment
         run: python ../tool/check_fusion_versions.py
+      - name: Verify generated Web palette
+        run: python ../common_design/tool/generate_css.py --check
       - run: python -m unittest discover -v
       - run: python -m compileall -q .
 

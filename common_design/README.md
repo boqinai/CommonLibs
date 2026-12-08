@@ -4,6 +4,10 @@ Boqinai Flutter 应用共用的语义色套件。包内提供经过对比度评�
 
 需要 `const` 表达式时使用 `CommonColorValues`；Web 项目使用 `web/common-colors.css`。
 
+修改 Dart 色值后，从仓库根目录执行 `python common_design/tool/generate_css.py` 更新 CSS。CI 会比对生成结果。
+
+只使用纯 Dart 模块的消费者若在首次 `flutter pub get` 时遇到 Git LFS 授权错误，可仅对该次依赖解析设置 `GIT_LFS_SKIP_SMUDGE=1`。依赖 `fusion_auth` 原生二进制的项目仍需正常下载对应 LFS 对象。
+
 ```dart
 final colors = CommonColors.resolve(brightness);
 final primary = colors.action.primary;

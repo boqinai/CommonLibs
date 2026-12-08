@@ -21,3 +21,6 @@ python release_tool/release.py app.apk --project . --app-name 钱在哪 --publis
 可选参数包括 `--channel`、`--notes`、`--force`、`--rollout`、`--min-version` 和 `--no-update-center`。
 
 发布标识保留 Flutter 完整版本（例如 `1.2.3+1002003`），避免仅增加 build number 时覆盖已有 Release。远程更新中心必须使用 HTTPS；HTTP 仅允许本机测试地址。
+### 补发单个目标
+
+工具会在每个目标成功后立即记录结果。如果后续目标失败，可以传入原 APK，并在 `--project` 指向同一发布版本的源码。仅补 GitHub 时使用 `--repo OWNER/REPO --no-update-center`。仅补更新中心时提供 `UPDATE_CENTER_TOKEN` 并省略 `--repo`，沿用原渠道及发布选项。

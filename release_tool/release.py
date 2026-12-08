@@ -108,6 +108,7 @@ class ReleasePipeline:
         self.results: list[PublishResult] = []
 
     def run(self, apk: Path | None = None, app_name: str | None = None) -> ReleaseArtifact:
+        self.results = []
         version = self.inspector.version()
         resolved_name = app_name or self.inspector.app_name()
         artifact_path = apk or self.builder.build(
@@ -118,9 +119,10 @@ class ReleasePipeline:
         artifact = ReleaseArtifact(artifact_path, resolved_name, version)
         for publisher in self.publishers:
             publisher.prepare(artifact)
-        self.results = []
         for publisher in self.publishers:
-            self.results.append(publisher.publish(artifact))
+            result = publisher.publish(artifact)
+            self.results.append(result)
+            LOGGER.info("Published to %s (%s)", result.publisher, result.detail)
         return artifact
 
 
